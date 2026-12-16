@@ -7,6 +7,7 @@ import java.util.List;
 
 public interface ControleCalendarioInputPort {
     CalendarioEvento cadastrarEvento(CalendarioEvento evento);
+    List<CalendarioEvento> buscarPorMesAno(Integer mes, Integer ano);
     CalendarioEvento buscarPorId(Long id);
     List<CalendarioEvento> buscarPorFiltro(CalendarioEventoFiltro filtro);
     void deletarPorId(Long id, String nomeEvento);

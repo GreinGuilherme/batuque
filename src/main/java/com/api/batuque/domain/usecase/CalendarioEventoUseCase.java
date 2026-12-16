@@ -1,5 +1,6 @@
 package com.api.batuque.domain.usecase;
 
+import com.api.batuque.domain.Exception.BadRequestException;
 import com.api.batuque.domain.model.CalendarioEvento;
 import com.api.batuque.domain.model.CalendarioEventoFiltro;
 import com.api.batuque.domain.port.input.ControleCalendarioInputPort;
@@ -28,6 +29,21 @@ public class CalendarioEventoUseCase implements ControleCalendarioInputPort {
     }
 
     @Override
+    public List<CalendarioEvento> buscarPorMesAno(Integer mes, Integer ano) {
+        if (mes < 1 || mes > 12) {
+            throw new BadRequestException("O mês deve estar entre 1 e 12.");
+        }
+        if (ano < 1900 || ano > 2100) {
+            throw new BadRequestException("Ano inválido.");
+        }
+
+        log.info("[BUSCAR CALENDARIO] - Iniciando processo para buscar o evento filtrado.");
+        List<CalendarioEvento> eventoEncontrado = calendarioEventoRepositoryOutputPort.buscarPorMesAno(mes, ano);
+        log.info("[BUSCAR CALENDARIO] - Processo de busca por evento filtrado concluído!");
+        return eventoEncontrado;
+    }
+
+    @Override
     public CalendarioEvento buscarPorId(Long id) {
         log.info("[BUSCAR CALENDARIO] - Iniciando processo para buscar o evento expecifico.");
         CalendarioEvento eventoEncontrado = calendarioEventoRepositoryOutputPort.buscarPorId(id)
@@ -48,6 +64,7 @@ public class CalendarioEventoUseCase implements ControleCalendarioInputPort {
     public void deletarPorId(Long id, String nomeEvento) {
         log.info("[DELETAR CALENDARIO] - Iniciando processo para deletar o evento.");
         calendarioEventoRepositoryOutputPort.deletarPorId(id);
+        messagingTemplate.convertAndSend("/topic/evento", new SyncEvent<>("DELETE", id));
         log.info("[DELETAR CALENDARIO] - Processo de deleção para o evento realizado!");
     }
 

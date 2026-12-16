@@ -8,6 +8,7 @@ import java.util.Optional;
 
 public interface CalendarioEventoRepositoryOutputPort {
     CalendarioEvento cadastrarEvento(CalendarioEvento evento);
+    List<CalendarioEvento> buscarPorMesAno(Integer mes, Integer ano);
     Optional<CalendarioEvento> buscarPorId(Long id);
     List<CalendarioEvento> buscarPorFiltro(CalendarioEventoFiltro filtro);
     void deletarPorId(Long id);

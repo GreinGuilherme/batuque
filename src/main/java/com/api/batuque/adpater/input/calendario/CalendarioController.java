@@ -43,6 +43,15 @@ public class CalendarioController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
+    @GetMapping(value = "/buscar/{mes}/{ano}")
+    public ResponseEntity<List<CalendarioResponse>> buscarPorMesAno(@PathVariable Integer mes, @PathVariable Integer ano) {
+        log.info("[BUSCAR CALENDARIO] - Iniciando processo para buscar o evento.");
+        List<CalendarioEvento> response = calendarioInputPort.buscarPorMesAno(mes, ano);
+        List<CalendarioResponse> responselist = calendarioRequestMapper.modelToResponseList(response);
+        log.info("[BUSCAR CALENDARIO] - Busca de evento realizada com sucesso");
+        return ResponseEntity.ok().body(responselist);
+    }
+
     @GetMapping(value = "/buscar/{id}")
     public ResponseEntity<CalendarioResponse> buscarPorId(@PathVariable Long id) {
         log.info("[BUSCAR CALENDARIO] - Iniciando processo para buscar o evento.");
@@ -62,8 +71,8 @@ public class CalendarioController {
         return ResponseEntity.ok().body(responselist);
     }
 
-    @DeleteMapping(value = "/deletar")
-    public ResponseEntity<?> deletarCalendarioPorId(@RequestParam Long id,
+    @DeleteMapping(value = "/deletar/{id}")
+    public ResponseEntity<?> deletarCalendarioPorId(@PathVariable Long id,
                                                     @RequestParam(required = false) String nomeEvento) {
         log.info("[DELETAR CALENDARIO] - Iniciando processo para deletar evento: {}.", nomeEvento);
         calendarioInputPort.deletarPorId(id, nomeEvento);
