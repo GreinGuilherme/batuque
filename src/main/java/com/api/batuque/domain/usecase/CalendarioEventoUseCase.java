@@ -23,7 +23,7 @@ public class CalendarioEventoUseCase implements ControleCalendarioInputPort {
     public CalendarioEvento cadastrarEvento(CalendarioEvento evento) {
         log.info("[SALVAR CALENDARIO] - Iniciando processo para salvar o evento: ", evento.getNomeEvento());
         CalendarioEvento eventoSalvo = calendarioEventoRepositoryOutputPort.cadastrarEvento(evento);
-        messagingTemplate.convertAndSend("/topic/evento", new SyncEvent<>("CREATE", eventoSalvo));
+        messagingTemplate.convertAndSend("/topic/calendario", new SyncEvent<>("CREATE", eventoSalvo));
         log.info("[SALVAR CALENDARIO] - Processo de salvar evento concluído!");
         return eventoSalvo;
     }
@@ -64,7 +64,7 @@ public class CalendarioEventoUseCase implements ControleCalendarioInputPort {
     public void deletarPorId(Long id, String nomeEvento) {
         log.info("[DELETAR CALENDARIO] - Iniciando processo para deletar o evento.");
         calendarioEventoRepositoryOutputPort.deletarPorId(id);
-        messagingTemplate.convertAndSend("/topic/evento", new SyncEvent<>("DELETE", id));
+        messagingTemplate.convertAndSend("/topic/calendario", new SyncEvent<>("DELETE", id));
         log.info("[DELETAR CALENDARIO] - Processo de deleção para o evento realizado!");
     }
 
@@ -75,7 +75,7 @@ public class CalendarioEventoUseCase implements ControleCalendarioInputPort {
                 .orElseThrow(() -> new EntityNotFoundException("Evento não encontrado para o ID: " + id));
         evento.setId(eventoEncontrado.getId());
         calendarioEventoRepositoryOutputPort.atualizarCalendario(evento);
-        messagingTemplate.convertAndSend("/topic/evento", new SyncEvent<>("UPDATE", evento));
+        messagingTemplate.convertAndSend("/topic/calendario", new SyncEvent<>("UPDATE", evento));
         log.info("[ATUALIZAR CALENDARIO] - Processo de atualização para o evento realizado!");
     }
 }
