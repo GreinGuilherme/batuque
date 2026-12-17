@@ -74,9 +74,9 @@ public class CalendarioController {
     @DeleteMapping(value = "/deletar/{id}")
     public ResponseEntity<?> deletarCalendarioPorId(@PathVariable Long id,
                                                     @RequestParam(required = false) String nomeEvento) {
-        log.info("[DELETAR CALENDARIO] - Iniciando processo para deletar evento: {}.", nomeEvento);
+        log.info("[DELETAR CALENDARIO] - Iniciando processo para deletar evento.");
         calendarioInputPort.deletarPorId(id, nomeEvento);
-        log.info("[DELETAR CALENDARIO] - Deleção do devento: {}, realizada com sucesso.", nomeEvento);
+        log.info("[DELETAR CALENDARIO] - Deleção do devento realizada com sucesso.");
         return ResponseEntity.ok().build();
     }
 
