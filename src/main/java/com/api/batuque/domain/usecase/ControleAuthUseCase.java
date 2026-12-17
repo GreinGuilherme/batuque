@@ -48,6 +48,7 @@ public class ControleAuthUseCase implements ControleAuthInputPort {
         if (user == null) {
             throw new EntityNotFoundException("Usuário não existe");
         }
+        usuario.setNome(user.getNome());
         usuario.setRole(user.getRole());
         String tokenCurto = tokenService.gerarToken(usuario);
         String tokenRefresh = tokenService.gerarTokenRefresh(usuario);
