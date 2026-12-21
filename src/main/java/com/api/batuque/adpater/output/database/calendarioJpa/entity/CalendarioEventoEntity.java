@@ -15,7 +15,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -38,7 +37,7 @@ public class CalendarioEventoEntity {
     private String descricao;
 
     @Column(name = "data_evento", nullable = false)
-    private LocalDate dataEvento;
+    private LocalDateTime dataEvento;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo", nullable = false, length = 30)
