@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @AllArgsConstructor
@@ -14,7 +13,7 @@ import java.time.LocalDateTime;
 public class CalendarioEvento {
 
     private Long id;
-    private LocalDate dataEvento;
+    private LocalDateTime dataEvento;
     private String nomeEvento;
     private String descricao;
     private EventoCalendarioEnum tipoEventoCalendario;
