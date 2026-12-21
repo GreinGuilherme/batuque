@@ -22,8 +22,8 @@ public record CalendarioRequest (
         @NotNull(message = "A data é obrigatório")
         @NotBlank(message = "A data é obrigatório")
         @Pattern(
-                regexp = "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
-                message = "Formato de data inválido. Use o padrão AAAA-MM-DD (ex: 2027-01-30)."
+                regexp = "^\\\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\\\d|3[01])T([01]\\\\d|2[0-3]):[0-5]\\\\d(:[0-5]\\\\d)?$",
+                message = "Formato de data inválido. Use o padrão AAAA-MM-DD (ex: 2027-01-30T12:00)."
         )
         LocalDateTime dataEvento,
 
