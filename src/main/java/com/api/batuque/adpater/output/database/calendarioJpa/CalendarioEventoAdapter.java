@@ -10,7 +10,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.List;
@@ -39,8 +38,8 @@ public class CalendarioEventoAdapter implements CalendarioEventoRepositoryOutput
     public List<CalendarioEvento> buscarPorMesAno(Integer mes, Integer ano) {
         log.info("[BUSCAR CALENDARIO] - Iniciando processo para persistir o evento filtrado.");
         YearMonth anoMes = YearMonth.of(ano, mes);
-        LocalDate inicio = anoMes.atDay(1);
-        LocalDate fim = anoMes.atEndOfMonth();
+        LocalDateTime inicio = anoMes.atDay(1).atStartOfDay();
+        LocalDateTime fim = anoMes.plusMonths(1).atDay(1).atStartOfDay();
         List<CalendarioEventoEntity> entitySave = calendarioEventoJpaRepository.findByMesAno(inicio, fim, mes);
         List<CalendarioEvento> calendarioEventoSalvo = entitySave.stream().map(calendarioEventoEntityMapper::entityToModel).toList();
         log.info("[BUSCAR CALENDARIO] - Evento filtrado persistido com sucesso!");
